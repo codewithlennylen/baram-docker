@@ -1,0 +1,55 @@
+FoamFile
+{
+ version 2.0;
+ format ascii;
+ class dictionary;
+ location system;
+ object fvSchemes;
+}
+
+ddtSchemes
+{
+  default steadyState;
+}
+gradSchemes
+{
+  default Gauss linear;
+  momentumReconGrad VKLimited Gauss linear 1.0;
+  energyReconGrad VKLimited Gauss linear 1.0;
+  turbulenceReconGrad VKLimited Gauss linear 1.0;
+}
+divSchemes
+{
+  default Gauss linear;
+  div(phi,U) bounded Gauss linearUpwind momentumReconGrad;
+  div(rhoPhi,U) bounded Gauss linearUpwind momentumReconGrad;
+  div(phiNeg,U) bounded Gauss MinmodV;
+  div(phiPos,U) bounded Gauss MinmodV;
+  div(phi,k) bounded Gauss linearUpwind turbulenceReconGrad;
+  div(phi,epsilon) bounded Gauss linearUpwind turbulenceReconGrad;
+  div(phi,omega) bounded Gauss linearUpwind turbulenceReconGrad;
+  div(phi,nuTilda) bounded Gauss linearUpwind turbulenceReconGrad;
+  div(phi,scalar) Gauss linearUpwind momentumReconGrad;
+}
+laplacianSchemes
+{
+  default Gauss linear corrected;
+}
+interpolationSchemes
+{
+  default linear;
+  interpolate(p) momentumWeightedReconstruct;
+  interpolate(p_rgh) momentumWeightedReconstruct;
+  reconstruct(psi) Minmod;
+  reconstruct(p) Minmod;
+  reconstruct(U) MinmodV;
+  reconstruct(Dp) Minmod;
+}
+snGradSchemes
+{
+  default corrected;
+}
+wallDist
+{
+  method meshWave;
+}

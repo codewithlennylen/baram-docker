@@ -1,0 +1,14 @@
+Build           "c897e9d1-20240920";
+API             2312;
+Version         v2312;
+Arch            "LSB;label=32;scalar=64";
+Exec            buoyantSimpleNFoam;
+Command         "/baram/solvers/openfoam/bin/buoyantSimpleNFoam";
+Date            "Oct 17 2024";
+Time            "18:05:28";
+Host            e62ba573c26c;
+User            bykim;
+PID             22427;
+Case            "/home/bykim/Work/BARAM/imsi/mixingPipe/case";
+nProcs          1;
+State           stopped;
